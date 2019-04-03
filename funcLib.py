@@ -8,7 +8,7 @@ def append(file,content):
     file.close()
     return
 
-def read(file,split = True):
+def read(file,split=True):
     file = open(file)
     i = file.read()
     file.close()
@@ -30,7 +30,7 @@ def query(query,possibilities=[],response=True,state=0):
     #1 Opposite
     #2 Anything
     while True:
-        i = input(query + "\n>>> ")
+        i = input(query+"\n>>> ")
         print()
         if state == 0:
             for x in range(len(possibilities)):
@@ -49,10 +49,10 @@ def query(query,possibilities=[],response=True,state=0):
         if response == True:
             print("Select one of these possiblities:")
             for x in range(len(possibilities)):
-                print("  " + possibilities[x])
+                print("  "+possibilities[x])
             print()
         else:
-            print(response + "\n")
+            print(response+\n")
 
 def passQuery(query,possibilities,response,state = 0):
     #States
@@ -60,7 +60,7 @@ def passQuery(query,possibilities,response,state = 0):
     #1 Opposite
     #2 Anything
     while True:
-        i = hashlib.sha512(getpass(query + "\n>>> ").encode()).hexdigest()
+        i = hashlib.sha512(getpass(query+"\n>>> ").encode()).hexdigest()
         print()
         if state == 0:
             for x in range(len(possibilities)):
@@ -76,7 +76,7 @@ def passQuery(query,possibilities,response,state = 0):
                 return i
         if state == 2:
             return i
-        print(response + "\n")
+        print(response+"\n")
 
 def now():
     x = datetime.now()
